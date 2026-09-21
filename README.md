@@ -1,1 +1,64 @@
-# elvira-portofolio
+# Elvira Julia Rahmadhany — Creative Code
+
+Portofolio lengkap bertema techno modern feminin, ungu, dengan pilihan gelap/terang, animasi orbit dan kartu mengambang. HTML, CSS, JavaScript; tanpa dependensi npm atau CDN.
+
+## Data
+- Nama: Elvira Julia Rahmadhany
+- Kelas: X RPL 3 · Absen: 11
+- SD: MI Hidayatu Abidin
+- SMP: MTs Darusslam (ejaan mengikuti formulir)
+- SMK: SMK Krian 1
+- HTML & CSS 80%, JavaScript 70%, Python 70%, Java 75% (penilaian diri sesuai formulir).
+
+## Tiga proyek baru
+1. **Memory Bloom**: game delapan kartu/empat pasangan dengan pengacakan, penghitung langkah, status selesai, dan main ulang.
+2. **Text Studio**: hitung kata dan karakter (termasuk spasi), ubah huruf besar/kecil, rapikan spasi, salin, dan kosongkan. Teks tidak dikirim ke server. Jika salin otomatis tidak tersedia, teks dipilih untuk salin manual.
+3. **Dream Pocket**: simulasi target tabungan dengan jumlah awal dan setoran mingguan. Hasil dibulatkan ke minggu penuh. Tidak memperhitungkan bunga/biaya. Bukan produk keuangan; hanya demo logika hitung.
+
+Ketiganya adalah contoh proyek interaktif yang dibuat untuk paket ini, bukan klaim karya atau prestasi terdahulu Elvira. Data demo tidak disimpan setelah dialog ditutup. Ganti kartu dengan karya asli jika tersedia.
+
+## Menjalankan
+Buka index.html langsung pada browser modern. Untuk server lokal, jalankan `python3 -m http.server 8000` di folder ini lalu buka http://localhost:8000.
+
+## GitHub dan Vercel
+1. Ekstrak ZIP dan upload **seluruh isinya** ke akar repository GitHub. index.html harus berada langsung di akar repo, bukan di dalam ZIP atau subfolder tambahan.
+2. Import repository sebagai project Vercel.
+3. Framework Preset: **Other**. Root Directory: akar repo.
+4. Build Command: `node scripts/build-prestasi.mjs`. Output Directory: `dist`. Konfigurasi sudah tercantum di vercel.json.
+5. Deploy. Tidak memerlukan environment variables atau npm install. Build memakai Node.js 18 atau lebih baru tanpa paket tambahan.
+
+Paket belum dipublikasikan ke akun GitHub/Vercel pengguna. Setelah deployment berhasil, Vercel memberi alamat project. Jika memasang ke project lama, periksa override Build Command/Output Directory agar sesuai.
+
+## Foto profil otomatis
+Simpan foto asli sebagai `assets/fotoprofil.png`, `assets/fotoprofil.jpg`, atau `assets/fotoprofil.jpeg`. PNG diperiksa dahulu. Foto menggantikan inisial EJR otomatis. Jangan sekadar mengganti ekstensi file yang bukan gambar.
+
+## Halaman Prestasi
+Tombol **Lihat Prestasi Aku Di sini ya** terletak sesudah ketiga proyek. Halaman prestasi memakai tema yang sama dan gambar dapat diperbesar.
+
+Masukkan gambar ke **asset** (tanpa s), dengan nama:
+- prestasi1.png
+- prestasi2.jpg
+- prestasi3.jpeg
+- dan seterusnya, satu gambar per nomor.
+
+Saat build Vercel, daftar gambar diperbarui otomatis, diurutkan numerik, tanpa batas nomor tetap. Nomor boleh melompat. Commit foto ke GitHub untuk deploy pembaruan.
+
+Saat membuka HTML langsung atau hosting tanpa build, nomor harus berurutan dari 1; pencarian berhenti pada nomor kosong pertama. Untuk memakai nomor melompat secara lokal, jalankan `node scripts/build-prestasi.mjs`, lalu buka `dist/prestasi.html`.
+
+Folder **assets** untuk profil/favicon; **asset** untuk prestasi. Keduanya berbeda.
+
+## Kontak
+Isi email dan username Instagram (tanpa @) di config.js. Nilai kosong menampilkan “Belum dicantumkan”; tidak ada kontak fiktif atau formulir pengiriman palsu.
+
+## Animasi dan aksesibilitas
+- Mode gelap/terang tersimpan di browser; dibagikan antarhalaman pada origin hosting yang sama.
+- Tombol Jeda animasi berada di footer dan menyimpan preferensi.
+- Pengaturan reduced motion perangkat dihormati. Animasi dijeda saat tab tidak aktif.
+- Menu mobile, fokus keyboard, dialog yang dapat ditutup dengan Escape, serta layout responsif.
+- Semua font dan ikon lokal; tidak membutuhkan internet untuk konten utama.
+
+## Struktur
+index.html, prestasi.html, style.css, common.js, experience.js, script.js, prestasi.js, prestasi-data.js, config.js, vercel.json, scripts/build-prestasi.mjs, assets/, asset/.
+
+## Pemeriksaan
+Build berhasil; sintaks JavaScript, identitas, angka kemampuan, tautan dan aset lokal diperiksa. Logika game (pasangan, penguncian sementara, hasil), pengolah teks (transformasi, hitung, salin), dan simulasi tabungan (validasi, target tercapai, reset) lolos simulasi DOM. Tampilan browser dan deployment Vercel langsung belum diuji.
