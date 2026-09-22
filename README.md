@@ -11,9 +11,9 @@ Portofolio lengkap bertema techno modern feminin, ungu, dengan pilihan gelap/ter
 - HTML & CSS 80%, JavaScript 70%, Python 70%, Java 75% (penilaian diri sesuai formulir).
 
 ## Tiga proyek baru
-1. **Memory Bloom**: game delapan kartu/empat pasangan dengan pengacakan, penghitung langkah, status selesai, dan main ulang.
-2. **Text Studio**: hitung kata dan karakter (termasuk spasi), ubah huruf besar/kecil, rapikan spasi, salin, dan kosongkan. Teks tidak dikirim ke server. Jika salin otomatis tidak tersedia, teks dipilih untuk salin manual.
-3. **Dream Pocket**: simulasi target tabungan dengan jumlah awal dan setoran mingguan. Hasil dibulatkan ke minggu penuh. Tidak memperhitungkan bunga/biaya. Bukan produk keuangan; hanya demo logika hitung.
+1. **Pasangan Piksel**: game delapan kartu/empat pasangan dengan pengacakan, penghitung langkah, status selesai, dan main ulang.
+2. **Bengkel Kata**: hitung kata dan karakter (termasuk spasi), ubah huruf besar/kecil, rapikan spasi, salin, dan kosongkan. Teks tidak dikirim ke server. Jika salin otomatis tidak tersedia, teks dipilih untuk salin manual.
+3. **Peta Impian**: simulasi target tabungan dengan jumlah awal dan setoran mingguan. Hasil dibulatkan ke minggu penuh. Tidak memperhitungkan bunga/biaya. Bukan produk keuangan; hanya demo logika hitung.
 
 Ketiganya adalah contoh proyek interaktif yang dibuat untuk paket ini, bukan klaim karya atau prestasi terdahulu Elvira. Data demo tidak disimpan setelah dialog ditutup. Ganti kartu dengan karya asli jika tersedia.
 
@@ -29,11 +29,24 @@ Buka index.html langsung pada browser modern. Untuk server lokal, jalankan `pyth
 
 Paket belum dipublikasikan ke akun GitHub/Vercel pengguna. Setelah deployment berhasil, Vercel memberi alamat project. Jika memasang ke project lama, periksa override Build Command/Output Directory agar sesuai.
 
-## Foto profil otomatis
-Simpan foto asli sebagai `assets/fotoprofil.png`, `assets/fotoprofil.jpg`, atau `assets/fotoprofil.jpeg`. PNG diperiksa dahulu. Foto menggantikan inisial EJR otomatis. Jangan sekadar mengganti ekstensi file yang bukan gambar.
+## Foto profil melalui config.js
+
+Edit pengaturan berikut:
+
+```js
+window.PORTFOLIO_PROFILE = {
+  imageUrl: "https://domain-kamu.com/foto-elvira.jpg",
+  imageAlt: "Potret Elvira Julia Rahmadhany",
+  objectPosition: "center top"
+};
+```
+
+Alamat di atas hanya contoh; ganti dengan link gambar asli yang dapat dibuka publik. Gunakan URL langsung ke gambar, bukan halaman album, pratinjau Drive, atau halaman login. HTTPS disarankan. Tidak perlu menaruh foto di ZIP jika memakai URL. Gambar eksternal memerlukan internet dan izin tampil dari penyedia gambarnya.
+
+Path lokal seperti `assets/foto-elvira.jpg` juga didukung. Jika imageUrl kosong/tidak valid/gagal dimuat, situs mencoba `assets/fotoprofil.png`, lalu `.jpg`, lalu `.jpeg`. Jika semuanya gagal, inisial EJR tetap tampil. imageAlt untuk deskripsi foto; objectPosition untuk posisi potongan gambar (misalnya center atau center top).
 
 ## Halaman Prestasi
-Tombol **Lihat Prestasi Aku Di sini ya** terletak sesudah ketiga proyek. Halaman prestasi memakai tema yang sama dan gambar dapat diperbesar.
+Tombol **Buka ruang pencapaian** terletak sesudah ketiga proyek. Halaman prestasi memakai tema yang sama dan gambar dapat diperbesar.
 
 Masukkan gambar ke **asset** (tanpa s), dengan nama:
 - prestasi1.png
@@ -62,3 +75,13 @@ index.html, prestasi.html, style.css, common.js, experience.js, script.js, prest
 
 ## Pemeriksaan
 Build berhasil; sintaks JavaScript, identitas, angka kemampuan, tautan dan aset lokal diperiksa. Logika game (pasangan, penguncian sementara, hasil), pengolah teks (transformasi, hitung, salin), dan simulasi tabungan (validasi, target tercapai, reset) lolos simulasi DOM. Tampilan browser dan deployment Vercel langsung belum diuji.
+
+## Susunan baru: Ruang Elvira
+Pembuka nama + kartu profil → Meja Eksperimen (tiga baris kartu horizontal di desktop) → Toolkit Belajar → Catatan Diri → Jalur Belajar → Pintu Percakapan. Halaman terpisah: Ruang Pencapaian.
+
+Teks promosi, judul, navigasi, CTA, nama demo, tombol, dan label galeri diperbarui. Identitas, sekolah, persentase kemampuan, serta fungsi ketiga proyek tetap sesuai data asli.
+
+## Memasang paket pembaruan
+ZIP Update-Struktur-Elvira berisi file yang berubah saja. Ekstrak di akar folder portofolio Elvira dan timpa file dengan nama yang sama. Tetap gunakan folder assets, asset, scripts, favicon, dan konfigurasi Vercel lama. Jika config.js lama sudah diisi kontak, salin kembali email/Instagram milikmu ke config.js baru. Paket pembaruan ini bukan website mandiri.
+
+Verifikasi pembaruan struktur: urutan bagian, tautan antarhalaman, sintaks, URL foto, alt/posisi foto, serta fallback gambar telah diperiksa melalui pemeriksaan statis dan simulasi DOM. Tampilan browser langsung belum diuji.

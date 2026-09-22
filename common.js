@@ -16,8 +16,8 @@ function applyTheme(theme){
   const light = theme === "light";
   document.body.dataset.theme = light ? "light" : "dark";
   themeButton.setAttribute("aria-pressed", String(light));
-  themeButton.textContent = light ? "☾ Mode gelap" : "☀ Mode terang";
-  themeButton.setAttribute("aria-label", "Ganti ke mode " + (light ? "gelap" : "terang"));
+  themeButton.textContent = light ? "☾ Tampilan gelap" : "☀ Tampilan terang";
+  themeButton.setAttribute("aria-label", "Pilih tampilan " + (light ? "gelap" : "terang"));
   document.querySelector('meta[name="theme-color"]').content = light ? "#f7f2ff" : "#100c1d";
 }
 try { applyTheme(localStorage.getItem("elvira-theme")); } catch { applyTheme("dark"); }

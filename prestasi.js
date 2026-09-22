@@ -23,13 +23,13 @@
   }
   function addCard(image, file) {
     const number = file.match(/^prestasi([1-9]\d*)\./i)[1];
-    const title = "Prestasi " + number;
+    const title = "Pencapaian " + number;
     const article = document.createElement("article");
     article.className = "achievement-card";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "achievement-open";
-    button.setAttribute("aria-label", "Lihat gambar " + title);
+    button.setAttribute("aria-label", "Pratinjau " + title);
     image.alt = "Dokumentasi " + title + " — Elvira Julia Rahmadhany";
     image.decoding = "async";
     const frame = document.createElement("div");
@@ -40,7 +40,7 @@
     const heading = document.createElement("h2");
     heading.textContent = title;
     const hint = document.createElement("span");
-    hint.textContent = "Lihat gambar ↗";
+    hint.textContent = "Perbesar ↗";
     caption.append(heading, hint);
     button.append(frame, caption);
     button.addEventListener("click", () => {
@@ -54,7 +54,7 @@
     article.append(button);
     grid.append(article);
     shown++;
-    status.textContent = shown + " foto prestasi";
+    status.textContent = shown + " dokumentasi";
   }
   async function populate() {
     const data = window.PRESTASI_DATA;
@@ -67,7 +67,7 @@
         const images = await Promise.all(batch.map(file => loadImage("asset/" + file)));
         images.forEach((image, index) => { if (image) addCard(image, batch[index]); });
       }
-      if (shown < files.length) status.textContent = shown + " foto prestasi · Beberapa gambar tidak dapat dimuat. Coba muat ulang halaman.";
+      if (shown < files.length) status.textContent = shown + " dokumentasi · Beberapa gambar tidak dapat dimuat. Coba muat ulang halaman.";
     } else {
       // File HTML langsung / hosting tanpa build: nomor harus mulai 1 dan berurutan.
       // Tidak memakai fetch agar juga bekerja dengan file://.
@@ -83,11 +83,11 @@
     }
     grid.setAttribute("aria-busy", "false");
     empty.hidden = shown > 0;
-    if (!shown) status.textContent = "Belum ada foto prestasi yang dapat ditampilkan.";
+    if (!shown) status.textContent = "Belum ada dokumentasi yang dapat ditampilkan.";
   }
   populate().catch(() => {
     grid.setAttribute("aria-busy", "false");
     empty.hidden = shown > 0;
-    status.textContent = "Galeri belum dapat dimuat sepenuhnya. Silakan muat ulang halaman.";
+    status.textContent = "Arsip belum selesai dimuat. Coba segarkan halaman.";
   });
 })();
