@@ -1,6 +1,8 @@
-# Elvira Julia Rahmadhany — Creative Code
+# Ruang Elvira — Portofolio Lengkap
 
 Portofolio lengkap bertema techno modern feminin, ungu, dengan pilihan gelap/terang, animasi orbit dan kartu mengambang. HTML, CSS, JavaScript; tanpa dependensi npm atau CDN.
+
+Paket ini sudah mencakup seluruh pembaruan struktur, teks, label, tiga proyek, font Roboto lokal, dan foto profil melalui link. Tidak perlu memasang ZIP pembaruan lain.
 
 ## Data
 - Nama: Elvira Julia Rahmadhany
@@ -61,11 +63,11 @@ Saat membuka HTML langsung atau hosting tanpa build, nomor harus berurutan dari 
 Folder **assets** untuk profil/favicon; **asset** untuk prestasi. Keduanya berbeda.
 
 ## Kontak
-Isi email dan username Instagram (tanpa @) di config.js. Nilai kosong menampilkan “Belum dicantumkan”; tidak ada kontak fiktif atau formulir pengiriman palsu.
+Isi email dan username Instagram (tanpa @) di config.js. Nilai kosong menampilkan “Segera dilengkapi”; tidak ada kontak fiktif atau formulir pengiriman palsu.
 
 ## Animasi dan aksesibilitas
 - Mode gelap/terang tersimpan di browser; dibagikan antarhalaman pada origin hosting yang sama.
-- Tombol Jeda animasi berada di footer dan menyimpan preferensi.
+- Tombol Hentikan gerakan berada di footer dan menyimpan preferensi.
 - Pengaturan reduced motion perangkat dihormati. Animasi dijeda saat tab tidak aktif.
 - Menu mobile, fokus keyboard, dialog yang dapat ditutup dengan Escape, serta layout responsif.
 - Semua font dan ikon lokal; tidak membutuhkan internet untuk konten utama.
@@ -81,7 +83,15 @@ Pembuka nama + kartu profil → Meja Eksperimen (tiga baris kartu horizontal di 
 
 Teks promosi, judul, navigasi, CTA, nama demo, tombol, dan label galeri diperbarui. Identitas, sekolah, persentase kemampuan, serta fungsi ketiga proyek tetap sesuai data asli.
 
-## Memasang paket pembaruan
-ZIP Update-Struktur-Elvira berisi file yang berubah saja. Ekstrak di akar folder portofolio Elvira dan timpa file dengan nama yang sama. Tetap gunakan folder assets, asset, scripts, favicon, dan konfigurasi Vercel lama. Jika config.js lama sudah diisi kontak, salin kembali email/Instagram milikmu ke config.js baru. Paket pembaruan ini bukan website mandiri.
+## Font yang digunakan
+Roboto Light untuk judul, Regular untuk isi, Bold untuk penekanan, dan Italic bila diperlukan. Berkas font tersedia di assets/fonts, termasuk lisensi dan pemberitahuan hak cipta. Font bekerja tanpa Google Fonts.
 
-Verifikasi pembaruan struktur: urutan bagian, tautan antarhalaman, sintaks, URL foto, alt/posisi foto, serta fallback gambar telah diperiksa melalui pemeriksaan statis dan simulasi DOM. Tampilan browser langsung belum diuji.
+## Mulai cepat
+1. Ekstrak ZIP ini ke folder baru.
+2. Isi link foto, email, dan Instagram di config.js jika ingin ditampilkan.
+3. Masukkan foto prestasi ke asset jika tersedia.
+4. Buka index.html, atau upload semua isi folder ke GitHub dan ikuti pengaturan Vercel di atas.
+
+Jika sebelumnya mengisi foto atau kontak sendiri, salin data tersebut ke paket lengkap ini. Paket hanya memuat data yang pernah diberikan dalam percakapan; foto, email, dan Instagram pribadi belum diberikan.
+
+Paket menyertakan seluruh kode sumber dan aset yang diperlukan. Folder dist dibuat otomatis saat build, sehingga tidak disertakan sebagai duplikasi file sumber. Tidak ada file ZIP pembaruan atau file pengujian sementara di dalam paket.
