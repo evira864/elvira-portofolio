@@ -1,6 +1,6 @@
 // Isi dengan kontak asli. Kosong = tampil "Belum dicantumkan".
 window.PORTFOLIO_CONTACT = {
-  email: "https://files.catbox.moe/66xy2h.jpg", // Contoh format: nama@domain.com
+  email: "", // Contoh format: nama@domain.com
   instagram: "" // Username saja, tanpa @ dan tanpa URL.
 };
 
